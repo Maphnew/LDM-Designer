@@ -3,9 +3,7 @@ import Word from './Word'
 function App() {
 
   return (
-    <>
-      <Word />
-    </>
+    <Word />
   )
 }
 
