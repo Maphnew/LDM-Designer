@@ -90,6 +90,7 @@ export interface LogicalEntity {
   physicalName?: string // 영문 테이블명 (자동 제안)
   attributes: LogicalAttribute[]
   description?: string
+  position?: { x: number; y: number } // ERD 캔버스 배치 좌표
 }
 
 export interface LogicalRelation {

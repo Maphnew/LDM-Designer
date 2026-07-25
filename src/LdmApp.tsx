@@ -8,6 +8,7 @@ import {
   BookMarked,
   Database,
   ShieldCheck,
+  Workflow,
   User,
 } from 'lucide-react'
 import { ProjectProvider, useProjectStore } from '@/store/ProjectStore'
@@ -18,12 +19,14 @@ import RelationView from '@/features/logical/RelationView'
 import DictionaryView from '@/features/dictionary/DictionaryView'
 import PhysicalDdlView from '@/features/physical/PhysicalDdlView'
 import ValidateView from '@/features/validate/ValidateView'
+import ErdCanvasView from '@/features/erd/ErdCanvasView'
 
 type ViewId =
   | 'project'
   | 'conceptual'
   | 'logical'
   | 'relation'
+  | 'erd'
   | 'dictionary'
   | 'physical'
   | 'validate'
@@ -40,6 +43,7 @@ const NAV: NavItem[] = [
   { id: 'conceptual', label: '개념모델', icon: Boxes, phase: 1 },
   { id: 'logical', label: '논리모델', icon: Table2, phase: 1 },
   { id: 'relation', label: '관계', icon: Network, phase: 1 },
+  { id: 'erd', label: 'ERD 캔버스', icon: Workflow, phase: 1 },
   { id: 'dictionary', label: '표준사전', icon: BookMarked, phase: 1 },
   { id: 'physical', label: '물리·DDL', icon: Database, phase: 1 },
   { id: 'validate', label: '검증', icon: ShieldCheck, phase: 1 },
@@ -73,6 +77,8 @@ function Shell() {
         return <LogicalModelView />
       case 'relation':
         return <RelationView />
+      case 'erd':
+        return <ErdCanvasView />
       case 'dictionary':
         return <DictionaryView />
       case 'physical':
