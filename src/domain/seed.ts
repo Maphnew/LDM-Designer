@@ -1,6 +1,6 @@
 // 한국형 엔터프라이즈 표준 도메인 시드 + 신규 프로젝트 생성 헬퍼
 import { uid } from './id'
-import type { Dictionary, Project, StandardDomain } from './types'
+import type { Dictionary, Project, StandardDomain, StandardWord } from './types'
 
 /** 실무에서 널리 쓰이는 표준 도메인 기본 세트 (Oracle / PostgreSQL 매핑 포함) */
 export function seedDomains(): StandardDomain[] {
@@ -26,8 +26,44 @@ export function seedDomains(): StandardDomain[] {
   ]
 }
 
+/** 실무에서 자주 쓰이는 표준단어 기본 세트 (물리명 자동 제안의 기반) */
+export function seedWords(): StandardWord[] {
+  const pairs: [string, string][] = [
+    ['고객', 'CUST'],
+    ['사용자', 'USER'],
+    ['회원', 'MBR'],
+    ['직원', 'EMP'],
+    ['부서', 'DEPT'],
+    ['주문', 'ORD'],
+    ['상품', 'PRD'],
+    ['계좌', 'ACCT'],
+    ['결제', 'PAY'],
+    ['배송', 'DLV'],
+    ['번호', 'NO'],
+    ['명', 'NM'],
+    ['코드', 'CD'],
+    ['금액', 'AMT'],
+    ['수량', 'QTY'],
+    ['일자', 'DT'],
+    ['일시', 'DTM'],
+    ['여부', 'YN'],
+    ['구분', 'SE'],
+    ['유형', 'TYPE'],
+    ['상태', 'STS'],
+    ['주소', 'ADDR'],
+    ['이메일', 'EMAIL'],
+    ['등록', 'REG'],
+  ]
+  return pairs.map(([logicalName, physicalName]) => ({
+    id: uid(),
+    logicalName,
+    physicalName,
+    synonyms: [],
+  }))
+}
+
 export function emptyDictionary(): Dictionary {
-  return { words: [], terms: [], domains: seedDomains() }
+  return { words: seedWords(), terms: [], domains: seedDomains() }
 }
 
 export function createProject(name: string): Project {

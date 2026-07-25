@@ -41,6 +41,7 @@ function newEntity(index: number): LogicalEntity {
 export default function LogicalModelView() {
   const { current, update } = useProjectStore()
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   if (!current) {
     return (
@@ -106,28 +107,50 @@ export default function LogicalModelView() {
     })
   }
 
+  // 제안 불가 시 원인을 알려주는 공통 안내
+  const noWordsHint =
+    words.length === 0
+      ? '표준사전 > 단어에 단어를 먼저 등록하세요.'
+      : '일치하는 표준단어가 없습니다. 표준사전에서 단어를 등록/보완하세요.'
+
   // 표준단어 사전으로 엔터티 물리명 제안
   const suggestEntityName = (entityId: string) => {
+    const entity = entities.find((e) => e.id === entityId)
+    if (!entity) return
+    const name = suggestPhysicalName(entity.logicalName, words)
+    if (!name) {
+      setNotice(`'${entity.logicalName || '(이름없음)'}' 물리명을 제안할 수 없습니다. ${noWordsHint}`)
+      return
+    }
+    setNotice(null)
     update((d) => {
       const e = d.logical.entities.find((e) => e.id === entityId)
-      if (!e) return
-      const name = suggestPhysicalName(e.logicalName, words)
-      if (name) e.physicalName = name
+      if (e) e.physicalName = name
     })
   }
 
   // 물리명이 빈 속성들을 표준단어 사전으로 일괄 제안
   const suggestAttrNames = (entityId: string) => {
+    const entity = entities.find((e) => e.id === entityId)
+    if (!entity) return
+    let filled = 0
+    const emptyCount = entity.attributes.filter((a) => !(a.physicalName ?? '').trim()).length
     update((d) => {
       const e = d.logical.entities.find((e) => e.id === entityId)
       if (!e) return
       for (const a of e.attributes) {
         if (!(a.physicalName ?? '').trim()) {
           const name = suggestPhysicalName(a.logicalName, words)
-          if (name) a.physicalName = name
+          if (name) {
+            a.physicalName = name
+            filled++
+          }
         }
       }
     })
+    if (emptyCount === 0) setNotice('빈 물리명이 없습니다. (이미 모두 채워짐)')
+    else if (filled === 0) setNotice(`제안된 물리명이 없습니다. ${noWordsHint}`)
+    else setNotice(`${filled}개 속성의 물리명을 제안했습니다.`)
   }
 
   return (
@@ -244,6 +267,20 @@ export default function LogicalModelView() {
                 </Button>
               </div>
             </div>
+
+            {/* 물리명 제안 결과 안내 */}
+            {notice && (
+              <div className="flex items-center justify-between border-b border-blue-100 bg-blue-50 px-4 py-2 text-sm text-blue-700">
+                <span>{notice}</span>
+                <button
+                  onClick={() => setNotice(null)}
+                  className="text-blue-400 hover:text-blue-600"
+                  title="닫기"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
 
             {/* 속성 그리드 */}
             <div className="overflow-x-auto">
