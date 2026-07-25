@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import Header from "./Header"
+import Header from "./Header2"
 import Sider from "./Sider"
 import Center from "./Center"
 

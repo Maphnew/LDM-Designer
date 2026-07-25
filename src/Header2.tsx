@@ -1,6 +1,7 @@
 import { User, Home, HelpCircle } from "lucide-react"
 
 export default function Header() {
+    const a = 'a'
     return (
         <header className="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">

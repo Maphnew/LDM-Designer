@@ -1,10 +1,7 @@
-import Word from './Word'
+import LdmApp from './LdmApp'
 
 function App() {
-
-  return (
-    <Word />
-  )
+  return <LdmApp />
 }
 
 export default App
